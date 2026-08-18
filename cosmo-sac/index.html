@@ -191,13 +191,15 @@ The variant can be selected via the combobox in the top left corner of JCOSMO us
 <p><strong>Note:</strong> Compatibility between sigma profiles and the chosen COSMO-SAC variant is essential. Always ensure that sigma-profiles were generated using the corresponding assumptions (e.g., level of theory, basis set, cavity construction, etc.).</p>
 </blockquote>
 <h2 id="cs25">CS25</h2>
-<p>The <strong>LVPP-modified COSMO-SAC 2025</strong> model represents our latest COSMO-SAC parametrization, referred to simply as <strong>CS25</strong>.</p>
+<p>The <strong>LVPP-modified COSMO-SAC 2025</strong> framework represents our latest COSMO-SAC parametrization. To balance high-fidelity calculations with computational efficiency across different workflows, it is deployed in two variants: the flagship <strong>CS25</strong> and the <em>compact</em> <strong>CS25-C</strong>.</p>
 <h3 id="sigma-profiles">Sigma-Profiles</h3>
-<p>CS25 is based on sigma-profiles calculated using <a href="https://nwchemgit.github.io/">NWChem</a><sup id="fnref:Apra2020"><a class="footnote-ref" href="#fn:Apra2020">1</a></sup> as the quantum chemical package, in contrast to previous parametrizations that relied on GAMESS.
-The level of theory employed is <strong>B3LYP/def2-SVPD</strong>.
+<p>Both CS25 variants are based on sigma-profiles calculated using <a href="https://nwchemgit.github.io/">NWChem</a><sup id="fnref:Apra2020"><a class="footnote-ref" href="#fn:Apra2020">1</a></sup> as the quantum chemical package, in contrast to previous parametrizations that relied on GAMESS.
 Molecular geometries were first optimized in the gas phase, followed by a single-point calculation with the <strong>COSMO</strong> solvation model to generate the sigma-profiles<sup id="fnref:Soares2025NWChemCOSMO"><a class="footnote-ref" href="#fn:Soares2025NWChemCOSMO">2</a></sup>.</p>
-<p>The <strong>def2-SVPD</strong> basis set was chosen as a balance between accuracy and computational cost, offering improved polarization treatment and broader elemental coverage compared to the TZVP basis set used previously.
-For larger molecules, the <strong>def2-SVP</strong> basis set was adopted to reduce computational demand, with negligible loss of accuracy in the resulting sigma-profiles.</p>
+<p>The level of theory employed depends on the model variant:</p>
+<ul>
+<li><strong>CS25:</strong> Employs the <strong>B3LYP/def2-SVPD</strong> level of theory. The <strong>def2-SVPD</strong> basis set was chosen to provide an optimal balance between accuracy and computational cost, offering improved polarization treatment (via diffuse functions) and broader elemental coverage compared to the TZVP basis set used previously. </li>
+<li><strong>CS25-C:</strong> Employs a more <em>compact</em> basis set, namely <strong>def2-SVP</strong>. We observed that for larger molecules, the <strong>def2-SVP</strong> basis set significantly reduced computational demand with a small loss of accuracy in the resulting sigma-profiles. We have formalized this approach into the standalone <strong>CS25-C</strong> model, which omits the diffuse functions to accelerate screening and standard mixture evaluations.</li>
+</ul>
 <h3 id="electrostatic-contribution">Electrostatic contribution</h3>
 <p>In CS25, the electrostatic contribution is simply given by:</p>
 <p>
