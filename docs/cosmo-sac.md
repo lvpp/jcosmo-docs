@@ -11,16 +11,17 @@ The variant can be selected via the combobox in the top left corner of JCOSMO us
 
 ## CS25
 
-The **LVPP-modified COSMO-SAC 2025** model represents our latest COSMO-SAC parametrization, referred to simply as **CS25**.
+The **LVPP-modified COSMO-SAC 2025** framework represents our latest COSMO-SAC parametrization. To balance high-fidelity calculations with computational efficiency across different workflows, it is deployed in two variants: the flagship **CS25** and the *compact* **CS25-C**.
 
 ### Sigma-Profiles
 
-CS25 is based on sigma-profiles calculated using [NWChem](https://nwchemgit.github.io/)[@Apra2020] as the quantum chemical package, in contrast to previous parametrizations that relied on GAMESS.
-The level of theory employed is **B3LYP/def2-SVPD**.
+Both CS25 variants are based on sigma-profiles calculated using [NWChem](https://nwchemgit.github.io/)[@Apra2020] as the quantum chemical package, in contrast to previous parametrizations that relied on GAMESS.
 Molecular geometries were first optimized in the gas phase, followed by a single-point calculation with the **COSMO** solvation model to generate the sigma-profiles[@Soares2025NWChemCOSMO].
 
-The **def2-SVPD** basis set was chosen as a balance between accuracy and computational cost, offering improved polarization treatment and broader elemental coverage compared to the TZVP basis set used previously.
-For larger molecules, the **def2-SVP** basis set was adopted to reduce computational demand, with negligible loss of accuracy in the resulting sigma-profiles.
+The level of theory employed depends on the model variant:
+
+*   **CS25:** Employs the **B3LYP/def2-SVPD** level of theory. The **def2-SVPD** basis set was chosen to provide an optimal balance between accuracy and computational cost, offering improved polarization treatment (via diffuse functions) and broader elemental coverage compared to the TZVP basis set used previously. 
+*   **CS25-C:** Employs a more *compact* basis set, namely **def2-SVP**. We observed that for larger molecules, the **def2-SVP** basis set significantly reduced computational demand with a small loss of accuracy in the resulting sigma-profiles. We have formalized this approach into the standalone **CS25-C** model, which omits the diffuse functions to accelerate screening and standard mixture evaluations.
 
 ### Electrostatic contribution
 
